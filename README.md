@@ -6,6 +6,10 @@ A local Windows dashboard that associates a plant's QR code with live leaf obser
 
 ## Video demonstration
 
+Press play below to watch the full walkthrough (about 5.5 MB).
+
+https://github.com/user-attachments/assets/f3f090a6-cf0f-402c-af45-722e7ecfbdd4
+
 [Download the original demo recording](https://github.com/mshafay5/smart-glasses-dashboard-for-leaf-disease-detection/releases/download/v1.0.0/DemoVideo.mp4) (MP4, about 178 MB).
 
 This 1 minute 38 second walkthrough shows the live camera, plant registration, leaf detection, and plant results in an earlier dashboard build recorded on 24 September 2026. The recording retains the original demonstration branding; the current public release uses generic branding and starts detection after QR registration. It illustrates the workflow, not the accuracy or performance of the released model.
