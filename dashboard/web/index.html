@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#113c32">
+  <title>Plant AI · Plant inspection</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4c-7-1-14 1-14 8a6 6 0 0 0 6 6c7 0 9-7 8-14Z"/><path d="M4 21 15 10M9 16v-5m0 5h5"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3Z"/></symbol>
+    <symbol id="icon-focus" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><path d="M15.5 8.5c-4-.5-7 1-7 4a3 3 0 0 0 3 3c3 0 4.5-3 4-7ZM8 17l4-5"/></symbol>
+    <symbol id="icon-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h3v3h3v3h-6v-3m6-6v3M3 12h6m3-9v6m0 3h3m-3 3v6"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 7.4M3 4v7h7m2-5v6l4 2"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="icon-retry" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="icon-greenhouse" viewBox="0 0 80 80"><path d="m11 31 29-20 29 20v36H11Zm0 0h58M40 11v56M23 23v44m34-44v44M11 46h58"/><path d="M28 62V51m0 7c-7 0-8-5-8-5s7-1 8 5m0-4c1-5 7-6 7-6s1 6-7 6m24 8V51m0 7c-7 0-8-5-8-5s7-1 8 5m0-4c1-5 7-6 7-6s1 6-7 6"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Plant AI home">
+      <svg class="brand-logo icon" role="img" aria-label="Plant AI"><use href="#icon-leaf"/></svg>
+      <div class="brand-copy"><span>Plant<span class="brand-ai">AI</span></span></div>
+    </a>
+
+  </header>
+
+  <main class="dashboard">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div class="inspection-context"><div class="heading-title-row"><h1 id="page-title">Plant inspection</h1><span id="stream-status" class="connection-pill"><span class="status-dot"></span><span id="stream-status-text">Connecting</span></span></div><p id="page-description">Connect your glasses to start an inspection.</p></div>
+      <div class="heading-actions">
+        <button id="history-button" class="button button-quiet" type="button" disabled><svg class="icon"><use href="#icon-history"/></svg><span>Past inspections</span></button>
+        <button id="new-button" class="button button-primary" type="button" disabled><svg class="icon"><use href="#icon-plus"/></svg><span>New inspection</span></button>
+      </div>
+    </section>
+
+    <div id="archive-banner" class="archive-banner" hidden><span><svg class="icon"><use href="#icon-history"/></svg><span id="archive-date"></span></span><button id="return-button" class="text-button" type="button">Return to current <svg class="icon"><use href="#icon-arrow"/></svg></button></div>
+    <div id="connection-alert" class="connection-alert" role="status" hidden>Reconnecting to the inspection service. Your saved results are safe.</div>
+
+    <section id="live-guidance" class="scan-guide" aria-labelledby="guide-title">
+      <div class="guide-copy"><div class="guide-topline"><span id="guide-label" class="eyebrow">GETTING STARTED</span></div><div class="guide-content"><div id="guide-icon" class="guide-icon"><svg class="icon"><use href="#icon-qr"/></svg></div><div><h2 id="guide-title">Connect your glasses to begin.</h2><p id="guide-description">Once the live stream is ready, start a new inspection.</p></div></div></div>
+      <div class="guide-action"><button id="finish-plant-button" class="button button-primary finish-plant-button" type="button" aria-describedby="guide-description" disabled hidden><svg class="icon"><use href="#icon-check"/></svg><span id="finish-plant-label">Finish scan</span></button></div>
+    </section>
+
+    <div class="inspection-layout">
+      <section class="inspection-workspace" aria-label="Live plant inspection">
+        <div id="live-workspace">
+          <div id="video-grid" class="video-grid camera-only">
+            <section class="video-card" aria-labelledby="raw-title">
+              <div class="video-heading"><svg class="icon"><use href="#icon-camera"/></svg><h3 id="raw-title">Live glasses view</h3><span class="panel-number">01</span></div>
+              <div class="video-surface">
+                <div class="video-placeholder" id="raw-placeholder"><div class="placeholder-icon"><svg class="icon"><use href="#icon-camera"/></svg></div><strong id="raw-empty-title">Waiting for the glasses</strong><span id="raw-empty-copy">Your camera view will appear here.</span></div>
+                <img id="raw-feed" class="stream-image" alt="Live video from the glasses camera" src="/stream/raw" hidden>
+                <div class="video-corners" aria-hidden="true"></div>
+              </div>
+              <div class="video-footer"><span>Live camera</span><span id="raw-live-indicator" class="subtle-status">Not connected</span></div>
+            </section>
+            <section id="analysis-card" class="video-card" aria-labelledby="analyzed-title" hidden>
+              <div class="video-heading"><svg class="icon"><use href="#icon-focus"/></svg><h3 id="analyzed-title">Latest analyzed frame</h3><span class="panel-number">02</span></div>
+              <div class="video-surface">
+                <div class="video-placeholder" id="analysis-placeholder"><div class="placeholder-icon"><svg class="icon"><use href="#icon-leaf"/></svg></div><strong id="analysis-empty-title">Waiting for video</strong><span id="analysis-empty-copy">Leaf observations will appear here.</span></div>
+                <img id="analyzed-feed" class="stream-image" alt="Latest analyzed frame with solid healthy leaf outlines and dashed unhealthy leaf outlines" hidden>
+                <div class="video-corners" aria-hidden="true"></div>
+              </div>
+              <div class="video-footer"><span id="analysis-age" class="frame-age" title="Approximate time since the analyzed frame was received by the PC; includes processing time.">No analyzed frame</span><div class="box-legend"><span><i class="legend-stroke healthy" aria-hidden="true"></i>Healthy</span><span><i class="legend-stroke unhealthy" aria-hidden="true"></i>Unhealthy</span></div></div>
+            </section>
+          </div>
+
+          <div class="inspection-secondary"><div id="scan-steps" class="scan-steps" aria-label="Plant scanning sequence"><div class="scan-step" data-step="1"><span class="step-symbol">1</span><span>Scan top QR</span></div><span class="step-line" aria-hidden="true"></span><div class="scan-step" data-step="2"><span class="step-symbol">2</span><span>Inspect leaves</span></div><span class="step-line" aria-hidden="true"></span><div id="finish-step" class="scan-step" data-step="3"><span class="step-symbol">3</span><span id="finish-step-label" class="step-label">Finish scan</span></div></div><div class="inspection-summary"><span id="session-progress" class="session-progress"></span><span id="save-note">Leaf images are saved when you finish each plant.</span></div></div>
+        </div>
+
+        <section id="archive-workspace" class="archive-overview" hidden aria-labelledby="archive-title"><div class="archive-art"><svg><use href="#icon-greenhouse"/></svg></div><div class="eyebrow">SAVED INSPECTION</div><h2 id="archive-title">Every leaf tells a story.</h2><p>Select a plant in the greenhouse to explore its recorded observations and leaf images.</p><div class="archive-stats"><div><strong id="archive-plant-count">0</strong><span>Plants scanned</span></div><div><strong id="archive-healthy-count">0</strong><span>Healthy leaves</span></div><div><strong id="archive-unhealthy-count">0</strong><span>Unhealthy leaves</span></div></div></section>
+      </section>
+
+      <aside class="greenhouse-panel" aria-labelledby="greenhouse-title">
+        <div class="greenhouse-heading"><div class="eyebrow">SCAN ORDER</div><div class="greenhouse-title-row"><h2 id="greenhouse-title">Greenhouse</h2><span id="plant-total" class="count-badge" hidden></span></div><p id="greenhouse-description">Plants appear in the order you scan them.</p></div>
+        <div id="greenhouse-empty" class="greenhouse-empty"><div class="empty-greenhouse"><svg><use href="#icon-greenhouse"/></svg></div><h3>Room to grow.</h3><p>Start an inspection to add your plants to the greenhouse.</p></div>
+        <div id="plant-grid" class="plant-grid" hidden></div>
+        <div class="health-scale"><div class="health-scale-bar"></div><div><span>Healthy</span><span>Unhealthy</span></div></div>
+        <div id="greenhouse-hint" class="greenhouse-hint"><svg class="icon"><use href="#icon-leaf"/></svg><span>Select a scanned plant to see its leaves.</span></div>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>Plant AI <span class="footer-separator">/</span> Local plant inspection</span><span class="local-save"><span class="status-dot"></span>Saved on this computer</span></footer>
+  </main>
+
+  <dialog id="session-dialog" class="modal session-modal" aria-labelledby="session-dialog-title">
+    <button class="icon-button modal-close" type="button" data-close="session-dialog" aria-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <div class="modal-emblem"><svg class="icon"><use href="#icon-leaf"/></svg></div><div class="eyebrow">A NEW INSPECTION</div><h2 id="session-dialog-title">Let’s meet your plants.</h2><p>Each plant’s QR code connects its leaf observations to the right plant.</p>
+    <form id="session-form" novalidate><label for="plant-count">How many plants will you scan?</label><input id="plant-count" name="plant_count" type="number" inputmode="numeric" min="1" step="1" required autocomplete="off" placeholder="0" aria-describedby="session-error"><div id="session-error" class="field-error" role="alert"></div><button id="create-session-button" class="button button-primary full-width" type="submit">Start inspection <svg class="icon"><use href="#icon-arrow"/></svg></button></form>
+    <p class="modal-note">Previous inspections remain saved.</p>
+  </dialog>
+
+  <dialog id="history-dialog" class="modal history-modal" aria-labelledby="history-title"><div class="modal-heading"><div><div class="eyebrow">YOUR RECORDS</div><h2 id="history-title">Past inspections</h2></div><button class="icon-button" type="button" data-close="history-dialog" aria-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button></div><p class="modal-intro">Return to a previous inspection and explore its plants.</p><div id="history-list" class="history-list"></div></dialog>
+
+  <dialog id="plant-drawer" class="plant-drawer" aria-labelledby="drawer-title"><div class="drawer-header"><span class="eyebrow">PLANT OBSERVATIONS</span><button class="icon-button" type="button" data-close="plant-drawer" aria-label="Close plant details"><svg class="icon"><use href="#icon-close"/></svg></button></div><div id="drawer-body"><div id="drawer-loading" class="drawer-loading">Loading plant observations…</div><div id="drawer-content" hidden><div class="drawer-plant-heading"><div class="drawer-plant-icon"><svg class="icon"><use href="#icon-leaf"/></svg></div><div><span class="drawer-kicker">SCANNED PLANT</span><h2 id="drawer-title">Plant</h2></div></div><div class="plant-health-summary"><div><div class="eyebrow">UNHEALTHY LEAVES</div><strong id="drawer-percent">0<span>%</span></strong></div><div class="drawer-counts"><div><span><i class="legend-stroke healthy" aria-hidden="true"></i>Healthy</span><strong id="drawer-healthy">0</strong></div><div><span><i class="legend-stroke unhealthy" aria-hidden="true"></i>Unhealthy</span><strong id="drawer-unhealthy">0</strong></div></div></div><p id="drawer-observed" class="drawer-observed"></p><section class="crop-section"><div class="crop-heading"><h3>Unhealthy leaves</h3><span id="unhealthy-crop-count" class="count-badge">0</span></div><div id="unhealthy-crops" class="crop-grid"></div></section><section class="crop-section"><div class="crop-heading"><h3>Healthy leaves</h3><span id="healthy-crop-count" class="count-badge">0</span></div><div id="healthy-crops" class="crop-grid"></div></section><div id="drawer-reset-area" class="drawer-reset-area" hidden><button id="reset-plant-button" class="text-button danger-button" type="button">Reset this plant</button><span>Scan this plant again from the beginning.</span></div></div></div></dialog>
+
+  <dialog id="reset-dialog" class="modal confirm-modal" aria-labelledby="reset-title"><div class="modal-heading"><h2 id="reset-title">Reset this plant?</h2><button class="icon-button" type="button" data-close="reset-dialog" aria-label="Cancel reset"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>This removes this plant’s result from the current inspection. You can then scan it again from its top QR code.</p><div class="confirm-actions"><button class="button button-secondary" type="button" data-close="reset-dialog">Keep result</button><button id="confirm-reset-button" class="button button-danger" type="button">Reset plant</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

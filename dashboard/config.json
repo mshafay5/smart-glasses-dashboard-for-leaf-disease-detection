@@ -1,0 +1,44 @@
+{
+  "stream_url": "rtsp://127.0.0.1:8554/live/glasses",
+  "port": 8765,
+  "completion_mode": "manual",
+  "preview_fps": 15,
+  "qr_interval_seconds": 0.2,
+  "fresh_frame_seconds": 1.5,
+  "analysis_display_seconds": 4.0,
+  "jpeg_quality": 82,
+  "model": {
+    "engine": "yolo",
+    "weights": "models/leaf-health/best.pt",
+    "imgsz": 640,
+    "confidence": 0.25,
+    "iou": 0.7,
+    "max_det": 100,
+    "device": "cpu",
+    "precision": "fp32",
+    "shortest_edge": 640,
+    "longest_edge": 960
+  },
+  "classification": {
+    "leaf_prompt": "a leaf.",
+    "healthy_prompt": "a healthy green leaf.",
+    "unhealthy_prompt": "an abnormal leaf. a discolored leaf. a yellow leaf with brown spots.",
+    "leaf_threshold": 0.2,
+    "healthy_threshold": 0.25,
+    "unhealthy_threshold": 0.35,
+    "text_threshold": 0.2,
+    "healthy_terms": [
+      "healthy",
+      "green"
+    ],
+    "unhealthy_terms": [
+      "abnormal",
+      "unhealthy",
+      "discolored",
+      "yellow",
+      "brown",
+      "spots",
+      "damaged"
+    ]
+  }
+}

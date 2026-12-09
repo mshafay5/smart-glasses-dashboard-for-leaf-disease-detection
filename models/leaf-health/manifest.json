@@ -1,0 +1,20 @@
+{
+  "filename": "best.pt",
+  "sha256": "de84a3507f6c4a561e613d0cd34477a1ae4ee6b5ce6763e32804ea67eb3ca3c9",
+  "size_bytes": 20276805,
+  "architecture": "YOLO26s",
+  "classes": {
+    "0": "healthy",
+    "1": "unhealthy"
+  },
+  "training_epochs": 100,
+  "reviewed_images": 160,
+  "healthy_boxes": 913,
+  "unhealthy_boxes": 134,
+  "dataset": "Private synthetic demo plant dataset; not distributed",
+  "split_policy": "intentional_same_images",
+  "license": "AGPL-3.0",
+  "metadata_sanitized": true,
+  "tensor_state_sha256": "8670d565d267f49b03f55e163ac7e62cca8633a67ab4d2781158032c354577d1",
+  "source_checkpoint_sha256": "74847bebae365cef0731a51f679a2bf0f2afada46ae222fec106ca5ee4766aab"
+}

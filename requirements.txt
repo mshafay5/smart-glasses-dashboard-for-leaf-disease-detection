@@ -1,0 +1,6 @@
+# Application dependencies. Run Setup Windows.cmd to install the matching
+# CPU/CUDA PyTorch build first, then these packages into this project's .venv.
+opencv-python==5.0.0.93
+numpy==2.4.6
+Pillow==12.3.0
+ultralytics==8.4.160

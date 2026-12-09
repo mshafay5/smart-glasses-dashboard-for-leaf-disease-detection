@@ -1,0 +1,35 @@
+# Local environments and generated inspection/training records are private.
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+logs/
+*.log
+downloads/
+Dataset*/
+dataset/
+runs/
+.env
+.env.*
+*API*Key*
+*credentials*
+*.pem
+*.key
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+*.tar.gz
+*.pt
+!models/leaf-health/best.pt
+models/yolo-overfit/
+models/grounding-dino*/
+src/Xiaomi Live Receiver/server/*.exe
+src/**/logs/
+dashboard/config.local.json
+*.local.json
+.DS_Store
+Thumbs.db
