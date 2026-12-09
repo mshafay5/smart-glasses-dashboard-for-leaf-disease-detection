@@ -3,8 +3,9 @@
 The dashboard source and included trained checkpoint are distributed under
 **GNU AGPL-3.0**; see [LICENSE](LICENSE). The repository owner is
 [mshafay5](https://github.com/mshafay5). Third-party components retain their own
-licenses. Institution logos, training images, videos, annotations, and saved
-inspection records are not included in this public release.
+licenses. Institution logo assets, training images, training videos, annotations,
+and saved inspection records are not included in this public release. A separately
+authorized dashboard demonstration recording is linked from the README.
 
 ## Ultralytics and the trained model
 
@@ -54,6 +55,8 @@ at revision `a2bb814dd30d776dcf7e30523b00659f4f141c71`.
 
 ## Branding
 
-The public interface uses text and an inline leaf icon. Partner logos and private
-demo photographs were deliberately omitted. No institutional endorsement is
-implied. Add your own approved branding only if you have the necessary rights.
+The public application interface uses text and an inline leaf icon. Partner logo
+assets and private demo photographs were deliberately omitted. The demonstration
+video retains the branding visible in the earlier recorded build; it does not
+grant separate rights to those marks or imply institutional endorsement. Add your
+own approved branding only if you have the necessary rights.

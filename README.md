@@ -4,6 +4,16 @@ A local Windows dashboard that associates a plant's QR code with live leaf obser
 
 **This release is a demonstration using artificial plants with simulated damage.** The model was deliberately overfit to the same images used for training and evaluation. It has not been validated as a disease diagnostic tool or as a general detector for new plants. Read the [model card](docs/MODEL_CARD.md) before interpreting its results.
 
+## Video demonstration
+
+Press play below to watch the full walkthrough (about 5.5 MB).
+
+https://github.com/user-attachments/assets/f3f090a6-cf0f-402c-af45-722e7ecfbdd4
+
+[Download the original demo recording](https://github.com/mshafay5/smart-glasses-dashboard-for-leaf-disease-detection/releases/download/v1.0.0/DemoVideo.mp4) (MP4, about 178 MB).
+
+This 1 minute 38 second walkthrough shows the live camera, plant registration, leaf detection, and plant results in an earlier dashboard build recorded on 24 September 2026. The recording retains the original demonstration branding; the current public release uses generic branding and starts detection after QR registration. It illustrates the workflow, not the accuracy or performance of the released model.
+
 ## What it does
 
 - Shows the live glasses camera and reads plant QR codes.
@@ -63,7 +73,7 @@ The development system used an RTX 5070 Laptop GPU with 8 GB VRAM, 32 GB RAM, an
 
 The trained checkpoint is included at [`models/leaf-health/best.pt`](models/leaf-health/best.pt). Its checksum and distribution metadata are in [`models/leaf-health/manifest.json`](models/leaf-health/manifest.json).
 
-The original videos, extracted frames, annotations, inspection records, and private workspace files are **not included**. Users do not need those files to run the included model. Exact reproduction of its training requires the original private data, which this repository does not provide.
+The training videos, extracted frames, annotations, inspection records, and private workspace files are **not included**. The separately provided demonstration recording above is published to show the dashboard workflow. Users do not need the training files to run the included model. Exact reproduction of its training requires the original private data, which this repository does not provide.
 
 Runtime output belongs in the ignored `data/` and `logs/` directories. Back up `data/Dashboard/` to preserve inspections. Do not commit your own captures or credentials when contributing.
 
@@ -85,6 +95,6 @@ The application runs on the receiving PC. Publishing its source on GitHub does n
 
 ## License and attribution
 
-The project is distributed under **AGPL-3.0**; see [LICENSE](LICENSE). The detector uses [Ultralytics](https://github.com/ultralytics/ultralytics), whose licensing applies to its code and models. MediaMTX and other dependencies retain their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md). The public edition uses generic branding and does not redistribute partner logos.
+The project is distributed under **AGPL-3.0**; see [LICENSE](LICENSE). The detector uses [Ultralytics](https://github.com/ultralytics/ultralytics), whose licensing applies to its code and models. MediaMTX and other dependencies retain their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md). The public application uses generic branding and does not include partner logo assets. The demo video retains the branding visible in the original recording.
 
 Repository maintainer: [mshafay5](https://github.com/mshafay5).
