@@ -95,6 +95,6 @@ The application runs on the receiving PC. Publishing its source on GitHub does n
 
 ## License and attribution
 
-The project is distributed under **AGPL-3.0**; see [LICENSE](LICENSE). The detector uses [Ultralytics](https://github.com/ultralytics/ultralytics), whose licensing applies to its code and models. MediaMTX and other dependencies retain their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md). The public edition uses generic branding and does not redistribute partner logos.
+The project is distributed under **AGPL-3.0**; see [LICENSE](LICENSE). The detector uses [Ultralytics](https://github.com/ultralytics/ultralytics), whose licensing applies to its code and models. MediaMTX and other dependencies retain their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md). The public application uses generic branding and does not include partner logo assets. The demo video retains the branding visible in the original recording.
 
 Repository maintainer: [mshafay5](https://github.com/mshafay5).
